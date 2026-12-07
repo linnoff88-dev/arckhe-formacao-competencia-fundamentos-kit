@@ -1,0 +1,5 @@
+.env
+.env.*
+__pycache__/
+.foto-checar.json
+resposta.txt
