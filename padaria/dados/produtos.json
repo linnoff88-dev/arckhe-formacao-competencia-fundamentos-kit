@@ -1,0 +1,7 @@
+[
+  {"id": 1, "nome": "Pão francês", "preco": 0.9, "estoque": 120, "validade": "2027-01-02"},
+  {"id": 2, "nome": "Pão de queijo", "preco": 2.5, "estoque": 4, "validade": "2027-01-05"},
+  {"id": 3, "nome": "Bolo de fubá", "preco": 18.0, "estoque": 2, "validade": "2027-01-04"},
+  {"id": 4, "nome": "Sonho", "preco": 6.5, "estoque": 15, "validade": "2027-01-03"},
+  {"id": 5, "nome": "Café coado 300 ml", "preco": 5.0, "estoque": 40, "validade": "2027-03-01"}
+]
