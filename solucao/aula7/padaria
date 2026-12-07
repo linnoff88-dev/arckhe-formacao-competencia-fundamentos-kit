@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""padaria: comando de terminal para a API da Padaria (solução de referência da aula 7).
+
+  padaria produtos                 lista os produtos com preço e estoque
+  padaria produto <id>             mostra um produto
+  padaria pedidos [--status S]     lista pedidos (S = aberto ou entregue)
+
+Endereço da API: variável PADARIA_API, ou o arquivo api-local/url.txt do kit.
+Chave: variável PADARIA_TOKEN (a de treino é treino-123).
+"""
+import argparse
+import json
+import os
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+KIT = Path(os.path.realpath(__file__)).parent.parent.parent
+
+
+def endereco():
+    if os.environ.get("PADARIA_API"):
+        return os.environ["PADARIA_API"].rstrip("/")
+    arq = KIT / "api-local" / "url.txt"
+    if arq.exists():
+        return arq.read_text(encoding="utf-8").strip()
+    sys.exit("erro: suba a API (python3 api-local/servidor.py) ou defina PADARIA_API")
+
+
+def chama(caminho):
+    chave = os.environ.get("PADARIA_TOKEN")
+    if not chave:
+        sys.exit("erro: defina PADARIA_TOKEN (a chave de treino é treino-123)")
+    req = urllib.request.Request(endereco() + caminho, headers={"Authorization": f"Bearer {chave}"})
+    try:
+        with urllib.request.urlopen(req, timeout=10) as r:
+            return json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        sys.exit(f"erro {e.code}: {json.loads(e.read().decode('utf-8')).get('erro')}")
+
+
+def reais(v):
+    return "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def main():
+    ap = argparse.ArgumentParser(prog="padaria", description="Consulta a API da Padaria (só leitura).")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("produtos", help="lista os produtos")
+    p = sub.add_parser("produto", help="mostra um produto")
+    p.add_argument("id", type=int)
+    p = sub.add_parser("pedidos", help="lista pedidos")
+    p.add_argument("--status", choices=["aberto", "entregue"])
+    a = ap.parse_args()
+
+    if a.cmd == "produtos":
+        for x in chama("/produtos"):
+            print(f"{x['id']:>2}  {x['nome']:<20} {reais(x['preco']):>10}  estoque {x['estoque']}")
+    elif a.cmd == "produto":
+        x = chama(f"/produtos/{a.id}")
+        print(f"{x['nome']} · {reais(x['preco'])} · estoque {x['estoque']} · validade {x['validade']}")
+    else:
+        for x in chama("/pedidos" + (f"?status={a.status}" if a.status else "")):
+            soma = sum(i["preco"] * i["qtd"] for i in x["itens"])
+            print(f"#{x['id']}  {x['cliente']:<18} {x['status']:<9} {reais(soma):>10}")
+
+
+if __name__ == "__main__":
+    main()
