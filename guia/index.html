@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit do curso &quot;O agente que faz&quot; (Formação Competência com Agentes · curso 1 de 15) — ARCKHÉ AI</title>
+<link rel="icon" href="https://linnoff88-dev.github.io/arckhe-formacao-competencia-fundamentos-kit/capa/favicon.ico" type="image/x-icon">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}
+.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0%,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}
+.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6C67BD,#697B93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#AA85B1;margin:1rem auto;max-width:700px}
+.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}
+.nav a{color:#697B93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}
+.nav a:hover{border-color:#6C67BD;color:#6C67BD}
+.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}
+.wrap h2{color:#6C67BD;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}
+.wrap h3{color:#AA85B1;font-size:1.05rem;margin:1rem 0 .5rem}
+.wrap p{margin:.8rem 0}
+.wrap strong{color:#AA85B1}
+.wrap a{color:#697B93}
+.wrap ul,.wrap ol{margin:.8rem 0 .8rem 1.3rem}
+.wrap li{margin:.4rem 0}
+pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}
+code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#AA85B1;font-size:.9em}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}
+th{background:#14141f;color:#6C67BD;text-align:left;padding:.6rem;border:1px solid #26263a}
+td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}
+img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
+.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}
+.rodape a{color:#697B93}
+</style>
+</head>
+<body>
+<div class="hero"><h1>Kit do curso &quot;O agente que faz&quot; (Formação Competência com Agentes · curso 1 de 15)</h1><p>Material prático do curso ARCKHÉ AI (aberto e gratuito) que ensina a usar o Claude Code no terminal.</p></div>
+<div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-formacao-competencia-fundamentos-kit/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-formacao-competencia-fundamentos-kit/guia/">Guia</a></div>
+<div class="wrap">
+<h1>Kit do curso &quot;O agente que faz&quot; (Formação Competência com Agentes · curso 1 de 15)</h1>
+<p>Material prático do curso ARCKHÉ AI (aberto e gratuito) que ensina a usar o Claude Code no terminal.</p>
+<p>Cada aula é uma tag: <code>git checkout aula3</code> deixa a pasta como ela fica na aula 3. Nada aqui usa chave de API:</p>
+<p>o Claude Code roda pela sua assinatura e a "API" da aula 7 é uma API de treino que roda só no seu computador.</p>
+<table>
+<tr><th>pasta / arquivo</th><th>o que é</th><th>entra na tag</th></tr>
+<tr><th>`checar.py`</th><th>confere o &quot;pronto quando&quot; de cada aula, sem chamar modelo</th><th>aula1</th></tr>
+<tr><th>`prompts/`</th><th>os pedidos prontos de cada aula</th><th>aula1 em diante</th></tr>
+<tr><th>`padaria/`</th><th>projeto pequeno em Python (pedidos, estoque, relatório) com um erro de propósito</th><th>aula2</th></tr>
+<tr><th>`padaria/.claude/settings.json`</th><th>trava que impede o Claude de ler o `.env`</th><th>aula3</th></tr>
+<tr><th>`api-local/`</th><th>API da Padaria de treino (`servidor.py`) e a documentação (`DOCS.md`)</th><th>aula7</th></tr>
+<tr><th>`solucao/aula7/`</th><th>um CLI pronto, o CLAUDE.md com a linha-gatilho e uma skill de 3 linhas</th><th>aula7</th></tr>
+</table>
+<h2>Começar</h2>
+<p>cd ~ && git clone https://github.com/linnoff88-dev/arckhe-formacao-competencia-fundamentos-kit fundamentos-kit</p>
+<p>cd fundamentos-kit && git checkout -q aula1 && python3 checar.py ambiente</p>
+<p>Precisa de: Claude Code instalado e logado (plano pago com Claude Code), Python 3 e git. No Windows, use o WSL</p>
+<p>ou o Git Bash.</p>
+<h2>O processo, do início ao fim</h2>
+<p>1. 🧠 Aula 1: classificar 4 tarefas suas em chat, cowork ou code → <code>python3 checar.py aula1 minhas-tarefas.md</code>.</p>
+<p>2. 🧠 Aula 2: instalar, entrar na pasta <code>padaria/</code> e abrir o <code>claude</code> ali → <code>python3 ../checar.py pasta</code>.</p>
+<p>3. 🧠 Aula 3: travar o <code>.env</code> e ver o Claude recusar a leitura → <code>claude -p … --output-format json | python3 ../checar.py negado</code>.</p>
+<p>4. 🧠 Aula 4: uma tarefa por sessão, com nome (<code>claude -n</code>, <code>/context</code>, <code>/clear</code>, <code>claude --resume</code>).</p>
+<p>5. 🤖 Aula 5: pedir o conserto com "pronto quando" (<code>claude -p</code> com <code>prompts/aula5-pedido.md</code>) → <code>python3 ../checar.py aula5</code>.</p>
+<p>6. 🤖 Aula 6: inventário do projeto e plano antes de mudar → <code>checar.py aula6</code> e <code>checar.py intacto</code>.</p>
+<p>7. ⚙️ Aula 7: subir a API local, pedir o CLI ao Claude, testar numa sessão limpa → <code>python3 checar.py aula7 meu-cli/padaria</code>.</p>
+<p>🧠 você no terminal · 🤖 <code>claude -p</code> · ⚙️ script local.</p>
+</div>
+<div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-formacao-competencia-fundamentos-kit">arckhe-formacao-competencia-fundamentos-kit</a></div>
+</body>
+</html>

@@ -1,6 +1,9 @@
 # Kit do curso "O agente que faz" (Formação Competência com Agentes · curso 1 de 15)
 
-Material prático do curso INEMA.CLUB (aberto e gratuito) que ensina a usar o Claude Code no terminal.
+![ARCKHÉ AI](capa/capa.png)
+
+
+Material prático do curso ARCKHÉ AI (aberto e gratuito) que ensina a usar o Claude Code no terminal.
 Cada aula é uma tag: `git checkout aula3` deixa a pasta como ela fica na aula 3. Nada aqui usa chave de API:
 o Claude Code roda pela sua assinatura e a "API" da aula 7 é uma API de treino que roda só no seu computador.
 
@@ -15,7 +18,7 @@ o Claude Code roda pela sua assinatura e a "API" da aula 7 é uma API de treino 
 
 ## Começar
 
-    cd ~ && git clone https://github.com/inematds/formacao-competencia-fundamentos-kit fundamentos-kit
+    cd ~ && git clone https://github.com/linnoff88-dev/arckhe-formacao-competencia-fundamentos-kit fundamentos-kit
     cd fundamentos-kit && git checkout -q aula1 && python3 checar.py ambiente
 
 Precisa de: Claude Code instalado e logado (plano pago com Claude Code), Python 3 e git. No Windows, use o WSL
